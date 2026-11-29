@@ -19,9 +19,11 @@ export default async function DashboardLayout({ children }) {
     .single();
 
   return (
-    <div className="min-h-screen">
-      <Navbar fullName={profile?.full_name || user.email} />
-      <main className="max-w-5xl mx-auto px-4 py-8">{children}</main>
+    <div className="min-h-screen bg-slate-50">
+      <Navbar fullName={profile?.full_name || user.email} email={user.email} />
+      <main className="px-4 py-6 sm:px-6 sm:py-8 lg:ml-64 lg:px-8 lg:py-10">
+        <div className="mx-auto max-w-6xl">{children}</div>
+      </main>
     </div>
   );
 }

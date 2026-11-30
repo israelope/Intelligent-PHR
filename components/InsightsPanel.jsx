@@ -107,11 +107,6 @@ export default function InsightsPanel({ initialInsights }) {
           ))}
         </ul>
       )}
-
-      <p className="relative mt-5 flex items-start gap-2 border-t border-accent-200/70 pt-4 text-[11px] leading-relaxed text-accent-800">
-        <Icon name="info" className="mt-0.5 size-3.5 shrink-0" />
-        These are general, non-diagnostic observations — not medical advice.
-      </p>
     </section>
   );
 }

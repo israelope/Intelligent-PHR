@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { generateHealthInsights } from "@/lib/ai";
 import { checkRateLimit } from "@/lib/rate-limit";
 
-// FR7: basic, non-diagnostic AI-assisted health insights.
+// AI-assisted health insights.
 
 export async function GET() {
   const supabase = await createClient();

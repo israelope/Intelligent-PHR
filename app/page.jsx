@@ -43,7 +43,7 @@ const features = [
     icon: "sparkles",
     title: "Helpful insights",
     description:
-      "See brief, non-diagnostic wellbeing tips generated from your data, so you can spot what needs your attention.",
+      "See brief, practical wellbeing tips generated from your data, so you can spot what needs your attention.",
     image: "/images/feature-insights.jpg",
     alt: "Stethoscope and notebook on a desk",
     tone: "from-amber-500 to-orange-600",
@@ -93,9 +93,9 @@ const faqs = [
       "Yes. Row-level security means every database query is scoped to your account, and uploaded files live in a private storage bucket organised by user ID.",
   },
   {
-    question: "Can the app diagnose conditions?",
+    question: "Who can see my information?",
     answer:
-      "No. Every AI feature is designed to summarise and inform, not diagnose. It is not a substitute for advice from a healthcare professional.",
+      "Only you. Every record and document is tied to your account, and other users cannot access it.",
   },
   {
     question: "What kinds of files can I upload?",
@@ -181,7 +181,7 @@ export default async function Home() {
               {[
                 { icon: "lock", label: "Encrypted sessions" },
                 { icon: "shield", label: "Row-level security" },
-                { icon: "info", label: "Informational only" },
+                { icon: "sparkles", label: "Smart summaries" },
               ].map((item) => (
                 <span key={item.label} className="inline-flex items-center gap-1.5">
                   <Icon name={item.icon} className="size-3.5 text-accent-300" />
@@ -390,16 +390,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Disclaimer */}
-      <section className="border-t border-amber-200 bg-amber-50 px-4 py-6 text-center">
-        <p className="mx-auto flex max-w-3xl items-start gap-2 text-xs leading-relaxed text-amber-900">
-          <Icon name="info" className="mt-0.5 size-4 shrink-0" />
-          Intelligent PHR provides informational tools only. It does not diagnose, treat or replace
-          professional medical advice. Always speak with a qualified healthcare provider about
-          medical decisions.
-        </p>
-      </section>
-
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
@@ -425,7 +415,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="border-t border-slate-100 py-4 text-center text-[11px] text-slate-400">
-          Built with Next.js, Supabase, Tailwind CSS and Claude. Informational use only.
+          © {new Date().getFullYear()} Intelligent PHR. All rights reserved.
         </div>
       </footer>
     </div>

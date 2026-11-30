@@ -3,9 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { summariseAndCategorise } from "@/lib/ai";
 import { checkRateLimit } from "@/lib/rate-limit";
 
-// FR3 + FR5 + FR6: upload a medical document, store it, extract its text,
-// and have the AI layer summarise and categorise it (Figure 3.6's
-// sequence: Frontend -> Backend API -> Storage -> AI Layer -> Backend).
+// Store an uploaded document, extract its text, then let the AI layer
+// summarise and categorise it before saving the database record.
 
 export const runtime = "nodejs"; // pdf-parse needs the Node.js runtime, not Edge.
 

@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
-// FR2: create, view, update and delete structured health records.
-// Note there is no manual "where user_id = ..." filter anywhere in this
-// file - Row-Level Security (Section 3.5.3.2) does that automatically for
-// every query made with this authenticated client.
+// Structured health records CRUD. Row-Level Security scopes every query
+// to the signed-in user, so no manual user_id filter is needed here.
 
 export async function GET() {
   const supabase = await createClient();

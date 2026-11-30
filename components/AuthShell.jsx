@@ -14,9 +14,9 @@ const highlights = [
     text: "Answers come only from information you have stored yourself.",
   },
   {
-    icon: "shieldCheck",
-    title: "Informational, never diagnostic",
-    text: "Clear summaries and tips without clinical judgement.",
+    icon: "sparkles",
+    title: "Clear, useful summaries",
+    text: "Turn documents and notes into answers you can actually use.",
   },
 ];
 
@@ -72,10 +72,6 @@ export default function AuthShell({ title, subtitle, children, footer }) {
             ))}
           </ul>
         </div>
-
-        <p className="relative text-[11px] text-brand-100/50">
-          Informational tools only — not a substitute for medical advice.
-        </p>
       </aside>
 
       {/* Form column */}

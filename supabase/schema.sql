@@ -1,12 +1,8 @@
 -- =====================================================================
--- Intelligent Personal Health Record Management System
--- Database schema, matching the ERD in Chapter 3 (Figure 3.3) and the
--- Row-Level Security strategy in Section 3.5.3.2 / Figure 3.4.
+-- Intelligent PHR — database schema
+-- Tables, Row-Level Security policies and private document storage.
 --
--- HOW TO RUN THIS FILE:
---   Supabase Dashboard -> your project -> SQL Editor -> New query
---   -> paste this whole file -> Run.
---   (See README.md, Step 3, for the full walkthrough.)
+-- Run in Supabase Dashboard -> SQL Editor -> New query -> paste -> Run.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
@@ -173,8 +169,8 @@ create policy "Users can insert their own insights"
 -- ---------------------------------------------------------------------
 -- Creates a PRIVATE bucket named 'documents'. Files are stored under a
 -- path of the form  <user_id>/<filename>  so the policies below can use
--- that first path segment to enforce the same one-user-one-record
--- isolation as the database tables (Section 3.5.2 / 3.5.3.2).
+-- that first path segment to enforce the same per-user isolation as the
+-- database tables.
 insert into storage.buckets (id, name, public)
 values ('documents', 'documents', false)
 on conflict (id) do nothing;
@@ -192,7 +188,5 @@ create policy "Users can delete their own files"
   using (bucket_id = 'documents' and (storage.foldername(name))[1] = auth.uid()::text);
 
 -- =====================================================================
--- Done. Verify in the Table Editor that profiles, health_records,
--- documents, ai_queries and health_insights all show a small "RLS
--- enabled" badge before moving on to Step 4 of the README.
+-- Done. All five tables should show "RLS enabled" in the Table Editor.
 -- =====================================================================

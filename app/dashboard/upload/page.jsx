@@ -364,12 +364,6 @@ export default function UploadPage() {
           </ul>
         )}
       </section>
-
-      <p className="flex items-start gap-2 px-1 text-[11px] leading-relaxed text-slate-400">
-        <Icon name="info" className="mt-0.5 size-3.5 shrink-0" />
-        AI-generated summaries and categories are informational only and do not constitute medical
-        advice or diagnosis.
-      </p>
     </div>
   );
 }

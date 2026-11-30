@@ -77,7 +77,7 @@ export default function QueryPage() {
           </span>
           <div>
             <p className="text-sm font-semibold text-brand-950">Health record assistant</p>
-            <p className="text-[11px] text-slate-400">Informational only · not a doctor</p>
+            <p className="text-[11px] text-slate-400">Answers from your own records</p>
           </div>
           <button
             type="button"
@@ -212,9 +212,6 @@ export default function QueryPage() {
               )}
             </button>
           </form>
-          <p className="mt-2.5 text-center text-[11px] text-slate-400 sm:text-left">
-            This is not a substitute for professional medical advice.
-          </p>
         </div>
       </section>
     </div>

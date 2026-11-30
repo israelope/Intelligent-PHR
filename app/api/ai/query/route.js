@@ -3,9 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { answerHealthQuery } from "@/lib/ai";
 import { checkRateLimit } from "@/lib/rate-limit";
 
-// FR4: natural-language querying. Mirrors the sequence diagram in Figure
-// (NL Query): Frontend -> Backend API -> Database (RLS-filtered) -> AI
-// Layer -> Backend -> Frontend.
+// Natural-language querying over the signed-in user's RLS-filtered data.
 
 function buildContext(records, documents) {
   const recordLines = (records || []).map(

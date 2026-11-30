@@ -169,10 +169,6 @@ export default function RegisterPage() {
             </>
           )}
         </button>
-
-        <p className="text-center text-[11px] leading-relaxed text-slate-400">
-          By registering you agree to use this app for informational purposes only.
-        </p>
       </form>
     </AuthShell>
   );
